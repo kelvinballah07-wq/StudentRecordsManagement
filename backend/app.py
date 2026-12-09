@@ -24,7 +24,8 @@ CORS(
         r"/api/*": {
             "origins": [
                 "http://localhost:5173",
-                "http://127.0.0.1:5173"
+                "http://student-records-management-1qxs.vercel.app",
+                "http://student-records-management-1qxs-lx3ewx9sg-bishop5.vercel.app"
             ]
         }
     }
