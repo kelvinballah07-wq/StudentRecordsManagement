@@ -25,7 +25,7 @@ CORS(
             "origins": [
                 "http://localhost:5173",
                 "http://student-records-management-1qxs.vercel.app",
-                "http://student-records-management-1qxs-n72n5ilm4-bishop5.vercel.app"
+                "http://student-records-management-1qxs-dxgigboek-bishop5.vercel.app"
             ]
         }
     }
