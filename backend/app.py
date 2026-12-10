@@ -17,16 +17,39 @@ app.config.from_object(Config)
 # Create instance folder if it does not exist
 os.makedirs(app.instance_path, exist_ok=True)
 
+# ==========================================
+# CORS CONFIGURATION
+# ==========================================
+# Browsers send the Origin header with https:// for deployed sites,
+# so every origin below must start with https:// (http:// only for localhost).
+
+ALLOWED_ORIGINS = [
+    # Local development (Vite)
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    # Production frontend on Vercel
+    "https://student-records-management-1qxs.vercel.app",
+    # Any Vercel deployment/preview URL of the same project, for example:
+    # https://student-records-management-1qxs-o5usu4cbd-bishop5.vercel.app
+    re.compile(
+        r"^https://student-records-management-1qxs-[a-z0-9]+-bishop5\.vercel\.app$"
+    ),
+]
+
+# Optional extra origin (for example a custom domain) set in Render
+extra_origin = os.environ.get("FRONTEND_URL")
+
+if extra_origin:
+    ALLOWED_ORIGINS.append(extra_origin.rstrip("/"))
+
 # Enable CORS for the React frontend
 CORS(
     app,
     resources={
         r"/api/*": {
-            "origins": [
-                "http://localhost:5173",
-                "http://student-records-management-1qxs.vercel.app",
-                "http://student-records-management-1qxs-dxgigboek-bishop5.vercel.app"
-            ]
+            "origins": ALLOWED_ORIGINS,
+            "methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+            "allow_headers": ["Content-Type", "Authorization"],
         }
     }
 )
