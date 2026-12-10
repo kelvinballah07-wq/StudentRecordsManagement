@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -17,7 +16,26 @@ import {
 
 import "./App.css";
 
-const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000/api/students"}/api`;
+// =====================================
+// API CONFIGURATION
+// =====================================
+// VITE_API_URL must be the backend ROOT only, for example:
+//   https://studentrecordsmanagement.onrender.com
+// (no trailing slash, no /api at the end)
+const BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
+const API_URL = `${BASE_URL}/api/students`;
+
+// Reads a JSON response safely (some responses can be empty or not JSON)
+const readJson = async (response) => {
+  try {
+    return await response.json();
+  } catch {
+    return {};
+  }
+};
 
 // EMPTY STUDENT FORM
 const emptyForm = {
@@ -63,7 +81,7 @@ function App() {
         throw new Error("Failed to retrieve student records.");
       }
 
-      const data = await response.json();
+      const data = await readJson(response);
 
       setStudents(
         Array.isArray(data) ? data : data.students || []
@@ -216,7 +234,7 @@ function App() {
         body: JSON.stringify(form),
       });
 
-      const result = await response.json();
+      const result = await readJson(response);
 
       if (!response.ok) {
         throw new Error(
@@ -261,7 +279,7 @@ function App() {
         method: "DELETE",
       });
 
-      const result = await response.json();
+      const result = await readJson(response);
 
       if (!response.ok) {
         throw new Error(
