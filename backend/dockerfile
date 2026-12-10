@@ -1,14 +1,12 @@
+FROM php:8.2-apache
 
-FROM python:3.12-slim
+# MySQL extensions
+RUN docker-php-ext-install mysqli pdo pdo_mysql
 
-WORKDIR /app
+# Optional: enable .htaccess / rewrites
+RUN a2enmod rewrite headers
 
-COPY requirements.txt .
+COPY . /var/www/html/
 
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-EXPOSE 5000
-
-CMD ["python", "app.py"]
+# Render supplies $PORT, so make Apache listen on it
+CMD sed -i "s/80/${PORT:-10000}/g" /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf && apache2-foreground
